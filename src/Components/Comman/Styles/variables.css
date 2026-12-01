@@ -4,6 +4,17 @@
    Fonts (public/index.html <head>):
    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
    ========================================================== */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}  
 
 :root {
   /* ---------- Brand colors ---------- */
@@ -70,3 +81,8 @@ h3 { font-size: clamp(1.8rem, 4vw, 3rem); }     /* project titles */
 h4 { font-size: 1.35rem; }                      /* card titles */
 h5 { font-size: 1.1rem; }
 h6 { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.menu-overlay {
+  background: var(--color-blue-deep, #1c2380);
+  color: var(--color-white, #fff);
+}

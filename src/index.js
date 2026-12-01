@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "./index.css";
+import "./Components/Comman/Styles/variables.css";
 import Routess from "./routes";
 
 

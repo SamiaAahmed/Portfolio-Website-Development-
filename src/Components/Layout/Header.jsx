@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import './Header.css';
 
@@ -13,36 +13,57 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
   const [pill, setPill] = useState({ x: 0, w: 0 });
+  const navRef = useRef(null);
   const linkRefs = useRef([]);
   const { pathname } = useLocation();
 
-  // which link matches the current page
   const activeIndex = links.findIndex((l) =>
     l.to === '/' ? pathname === '/' : pathname.startsWith(l.to)
   );
   const target = hovered ?? activeIndex;
 
-  // move the lime pill under the hovered / active link
-  const movePill = () => {
+  // measure the target link, and only update state if the numbers changed
+  const movePill = useCallback(() => {
     const el = linkRefs.current[target];
-    setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : { x: 0, w: 0 });
-  };
+    const next = el ? { x: el.offsetLeft, w: el.offsetWidth } : { x: 0, w: 0 };
+    setPill((prev) => (prev.x === next.x && prev.w === next.w ? prev : next));
+  }, [target]);
 
-  useLayoutEffect(movePill, [target]);
+  useLayoutEffect(() => {
+    movePill();
+  }, [movePill]);
 
+  // re-measure whenever the nav changes size (resize, media query, fonts loading)
   useEffect(() => {
-    window.addEventListener('resize', movePill);
+    const nav = navRef.current;
+    if (!nav) return;
+    const observer = new ResizeObserver(movePill);
+    observer.observe(nav);
     document.fonts?.ready.then(movePill);
-    return () => window.removeEventListener('resize', movePill);
-  });
+    return () => observer.disconnect();
+  }, [movePill]);
 
   // close the menu when the page changes
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
-  // lock scroll + close with Escape while the menu is open
+  // close the menu if the screen grows past the mobile breakpoint
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 821px)');
+    const onChange = (e) => {
+      if (e.matches) setOpen(false);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // lock scroll while the menu is open (Esc still works on keyboards)
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
@@ -57,8 +78,7 @@ export default function Header() {
           S
         </Link>
 
-        {/* desktop nav */}
-        <nav className="header-nav" onMouseLeave={() => setHovered(null)}>
+        <nav ref={navRef} className="header-nav" onMouseLeave={() => setHovered(null)}>
           <span
             className="header-pill"
             style={{ transform: `translateX(${pill.x}px)`, width: pill.w }}
@@ -77,10 +97,9 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* menu button */}
         <button
           className={`header-menu-btn ${open ? 'header-menu-btn--open' : ''}`}
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((o) => !o)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >
@@ -90,7 +109,6 @@ export default function Header() {
         </button>
       </header>
 
-      {/* fullscreen menu */}
       <div className={`menu-overlay ${open ? 'menu-overlay--open' : ''}`} aria-hidden={!open}>
         {links.map((l, i) => (
           <NavLink
@@ -105,7 +123,6 @@ export default function Header() {
             {l.label}
           </NavLink>
         ))}
-        <p className="menu-note">Samia · UX/UI + Frontend · Portfolio 2026 — press Esc to close</p>
       </div>
     </>
   );

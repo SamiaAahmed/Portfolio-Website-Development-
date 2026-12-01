@@ -5,8 +5,8 @@
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: calc(14px + env(safe-area-inset-top, 0px)) 5vw 14px;
+  justify-content: space-between; /* logo left, nav / menu button far right */
+  padding: 14px 7vw 14px; /* no padding above */
   background: color-mix(in srgb, var(--color-blue-dark) 85%, transparent);
   backdrop-filter: blur(10px);
   color: var(--color-white);
@@ -33,6 +33,7 @@
 .header-nav {
   position: relative;
   display: flex;
+  margin-left: auto; /* pushes the nav to the far right */
   padding: 5px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.14);
@@ -65,16 +66,18 @@
   color: var(--color-black);
 }
 
-/* ---------- Menu button (three lines -> X) ---------- */
+
+
 .header-menu-btn {
+  display: none; /* hidden on desktop, shown on small screens below */
   position: relative;
   width: 48px;
   height: 48px;
+  margin-left: auto;
   border-radius: 50%;
   border: 2px solid var(--color-lime);
   background: transparent;
   cursor: pointer;
-  display: grid;
   place-items: center;
   transition: background 0.3s;
 }
@@ -108,13 +111,13 @@
   background: var(--color-blue-deep);
   color: var(--color-white);
   visibility: hidden;
-  clip-path: circle(0 at calc(100% - 5vw - 24px) calc(env(safe-area-inset-top, 0px) + 38px));
+  clip-path: circle(0 at calc(100% - 5vw - 24px) 24px);
   transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.8s;
 }
 
 .menu-overlay--open {
   visibility: visible;
-  clip-path: circle(160% at calc(100% - 5vw - 24px) calc(env(safe-area-inset-top, 0px) + 38px));
+  clip-path: circle(160% at calc(100% - 5vw - 24px) 24px);
   transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
 }
 
@@ -167,16 +170,22 @@
   content: "● ";
 }
 
-.menu-note {
-  margin-top: 5vh;
-  color: #aab2ff;
-  font-size: 0.95rem;
-}
 
 /* ---------- Responsive ---------- */
+/* Large screens: show the nav, no fullscreen menu at all */
+@media (min-width: 821px) {
+  .menu-overlay {
+    display: none;
+  }
+}
+
+/* Small screens: hide the nav, show the menu button */
 @media (max-width: 820px) {
   .header-nav {
-    display: none; /* the fullscreen menu replaces it on tablets and phones */
+    display: none;
+  }
+  .header-menu-btn {
+    display: grid;
   }
 }
 

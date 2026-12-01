@@ -2,15 +2,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./Pages/Home";
   import Header from './Components/Layout/Header';
 
-function Routess() {
+   function Routess() {
   return (
     <BrowserRouter>
+      <Header />
       <Routes>
-        <Header />
         <Route path="/" element={<Home />} />
       </Routes>
     </BrowserRouter>
   );
 }
-
 export default Routess;
