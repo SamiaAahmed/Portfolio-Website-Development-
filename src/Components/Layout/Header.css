@@ -6,8 +6,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between; /* logo left, nav / menu button far right */
-  padding: 14px 7vw 14px; /* no padding above */
-  background: color-mix(in srgb, var(--color-blue-dark) 85%, transparent);
+  padding: 14px 7vw;
+  background: var(--color-blue-hero);
   backdrop-filter: blur(10px);
   color: var(--color-white);
 }
@@ -19,7 +19,7 @@
   display: grid;
   place-items: center;
   background: var(--color-lime);
-  color: var(--color-black);
+  color: var(--color-ink);
   font: 800 1.2rem var(--font-display);
   text-decoration: none;
   transition: transform 0.4s;
@@ -63,10 +63,8 @@
 }
 
 .header-link--hot {
-  color: var(--color-black);
+  color: var(--color-ink);
 }
-
-
 
 .header-menu-btn {
   display: none; /* hidden on desktop, shown on small screens below */
@@ -94,12 +92,14 @@
 .header-menu-btn i:nth-child(3) { transform: translateY(6px); }
 
 .header-menu-btn--open { background: var(--color-lime); }
-.header-menu-btn--open i { background: var(--color-black); }
+.header-menu-btn--open i { background: var(--color-ink); }
 .header-menu-btn--open i:nth-child(1) { transform: rotate(45deg); }
 .header-menu-btn--open i:nth-child(2) { opacity: 0; }
 .header-menu-btn--open i:nth-child(3) { transform: rotate(-45deg); }
 
 /* ---------- Fullscreen menu ---------- */
+/* The circle opens from the centre of the menu button:
+   7vw from the right (header padding) + 24px (half the button), 38px down (14px padding + 24px) */
 .menu-overlay {
   position: fixed;
   inset: 0;
@@ -108,16 +108,16 @@
   flex-direction: column;
   justify-content: center;
   padding: 110px 7vw 6vh;
-  background: var(--color-blue-deep);
+  background: var(--color-navy);
   color: var(--color-white);
   visibility: hidden;
-  clip-path: circle(0 at calc(100% - 5vw - 24px) 24px);
+  clip-path: circle(0 at calc(100% - 7vw - 24px) 38px);
   transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.8s;
 }
 
 .menu-overlay--open {
   visibility: visible;
-  clip-path: circle(160% at calc(100% - 5vw - 24px) 24px);
+  clip-path: circle(160% at calc(100% - 7vw - 24px) 38px);
   transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
 }
 
@@ -169,7 +169,6 @@
 .menu-link.active small::before {
   content: "● ";
 }
-
 
 /* ---------- Responsive ---------- */
 /* Large screens: show the nav, no fullscreen menu at all */

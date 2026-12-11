@@ -1,69 +1,65 @@
-/* ==========================================================
-   variables.css — Color palette + headings
-   Path: src/Components/Comman/Styles/variables.css
-   Fonts (public/index.html <head>):
-   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-   ========================================================== */
+
 html,
 body {
   margin: 0;
   padding: 0;
 }
 
+/* Padding and borders count inside an element's width and height */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}  
+}
 
 :root {
-  /* ---------- Brand colors ---------- */
-  --color-blue: #2f46f0;
-  --color-blue-dark: #2332c9;
-  --color-blue-deep: #0a0f55;
-  --color-blue-soft: #6a6cff;
-  --color-lime: #b8ff00;
-  --color-pink: #ff3d9a;
-  --color-violet: #d63dff;
-  --color-white: #ffffff;
-  --color-black: #0d0d12;
+  /* ---------- Blues ---------- */
+  --color-blue: #2347f5;        /* main brand blue: buttons, active filter pill, the big 01 tab, links */
+  --color-blue-hover: #1a37d6;  /* darker blue for hover/pressed state of blue buttons and pills */
+  --color-blue-hero: #2b3bcf;   /* hero section background (the blue crumpled-paper area) */
+  --color-navy: #0a0f55;        /* darkest blue: hero depth, menu overlay, dark sections */
+  --color-periwinkle: #6b6cff;  /* soft blue: the 02, 03, 04 tabs, small tags, light fills */
 
-  /* ---------- Theme colors (light) ---------- */
-  --color-bg: #ececec;
-  --color-surface: #ffffff;
-  --color-text: #0d0d12;
-  --color-text-soft: #55555f;
-  --color-link: #2f46f0;
-  --color-on-link: #ffffff;
-  --color-grid-line: rgba(0, 0, 0, 0.08);
+  /* ---------- Accents ---------- */
+  --color-lime: #b2ff00;        /* hero tag text, "View Project" button, marquee strip, nav underline */
+  --color-lime-hover: #9ae000;  /* darker lime for hover of lime buttons */
+  --color-pink: #ff3d9a;        /* about card tab, stickers, stripes */
+  --color-violet: #d63dff;      /* stripes and small stickers (use sparingly) */
+
+  /* ---------- Neutrals ---------- */
+  --color-bg: #e9e9e9;          /* page background below the hero (light grey) */
+  --color-grid-line: #d2d2d2;   /* lines of the blueprint grid on the grey background */
+  --color-ink: #0d0d12;         /* near-black: text on lime and grey, borders */
+  --color-white: #ffffff;       /* text on blue sections, cards */
+
+  /* ---------- Text ---------- */
+  --color-text: var(--color-ink); /* main text and all headings */
+  --color-text-soft: #55555f;     /* secondary text: descriptions, captions */
+
+  /* ---------- Hero ---------- */
+  --color-hero-overlay: rgba(10, 15, 85, 0.7); /* navy layer over the hero image so text and glow stand out */
+
+
+
+    --header-height: 76px;
 
   /* ---------- Fonts ---------- */
-  --font-display: 'Syne', 'DM Sans', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Syne', 'DM Sans', system-ui, sans-serif; /* headings and big numbers */
+  --font-body: 'DM Sans', system-ui, sans-serif;            /* paragraphs, buttons, nav links */
+
+    /* ---------- Hero grid pattern ---------- */
+  --hero-grid-bg: var(--color-bg);            /* grey behind the grid lines in the hero */
+  --hero-grid-line: var(--color-blue);        /* color of the grid lines */
+  --hero-grid-line-width: 2px;                /* thickness of the grid lines */
+  --hero-grid-cell-w: 120px;                  /* width of one grid cell */
+  --hero-grid-cell-h: 79px;                   /* height of one grid cell */
 }
 
-/* ---------- Dark theme (follows the device setting) ---------- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-bg: #101120;
-    --color-surface: #1a1c30;
-    --color-text: #f1f1f6;
-    --color-text-soft: #a5a7bb;
-    --color-link: #8f9cff;
-    --color-on-link: #101120;
-    --color-grid-line: rgba(255, 255, 255, 0.07);
-  }
-}
-
-/* Manual switch: <html data-theme="dark"> */
-:root[data-theme="dark"] {
-  --color-bg: #101120;
-  --color-surface: #1a1c30;
-  --color-text: #f1f1f6;
-  --color-text-soft: #a5a7bb;
-  --color-link: #8f9cff;
-  --color-on-link: #101120;
-  --color-grid-line: rgba(255, 255, 255, 0.07);
+/* ---------- Base page style ---------- */
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 /* ---------- Headings ---------- */
@@ -75,14 +71,16 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
 }
 
-h1 { font-size: clamp(2.6rem, 8vw, 6.5rem); }   /* hero headline */
-h2 { font-size: clamp(2.2rem, 6vw, 4.4rem); }   /* section titles */
-h3 { font-size: clamp(1.8rem, 4vw, 3rem); }     /* project titles */
-h4 { font-size: 1.35rem; }                      /* card titles */
-h5 { font-size: 1.1rem; }
-h6 { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
+h1 { font-size: clamp(2.6rem, 8vw, 6.5rem); } /* hero headline, project name (NEBU) */
+h2 { font-size: clamp(2.2rem, 6vw, 4.4rem); } /* section titles (A designer who also codes) */
+h3 { font-size: clamp(1.8rem, 4vw, 3rem); }   /* featured project title (Graduation) */
+h4 { font-size: 1.35rem; }                    /* small card titles (ITERU) */
+h5 { font-size: 1.1rem; }                     /* minor titles */
+h6 { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; } /* small labels (ABOUT ME) */
 
+/* ---------- Menu ---------- */
 .menu-overlay {
-  background: var(--color-blue-deep, #1c2380);
-  color: var(--color-white, #fff);
+  background: var(--color-navy);
+  color: var(--color-white);
 }
+
