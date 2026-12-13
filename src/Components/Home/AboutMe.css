@@ -1,11 +1,28 @@
 .about {
   position: relative;
   z-index: 1; /* sits over the pinned hero */
-  background: var(--color-bg);
-  color: var(--color-text);
-  padding: clamp(64px, 10vh, 120px) 7vw;
+  overflow: hidden;
+  padding: clamp(72px, 11vh, 130px) 7vw;
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.about::before {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  aspect-ratio: 1;
+  right: -15vw;
+  top: -25vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(35, 71, 245, 0.55), transparent 65%);
+  pointer-events: none;
 }
 .about_inner {
+  position: relative; /* above the glow */
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   gap: clamp(32px, 6vw, 96px);
@@ -16,7 +33,7 @@
 
 .about_label {
   margin: 0 0 16px;
-  color: var(--color-blue);
+  color: var(--color-lime);
   font: 700 1rem var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -24,12 +41,13 @@
 .about_title {
   margin: 0 0 20px;
   font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+  color: var(--color-white);
 }
 .about_copy {
-  margin: 0 0 28px;
+  margin: 0 0 36px;
   max-width: 52ch;
-  color: var(--color-text-soft);
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
   line-height: 1.6;
 }
 

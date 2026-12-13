@@ -2,11 +2,24 @@
   display: inline-block;
   border: 0;
   border-radius: 99px;
-  padding: 16px 34px;
-  font: 700 1rem var(--font-body);
+  padding: 20px 44px;
+  font: 700 clamp(1.05rem, 1.3vw, 1.25rem) var(--font-body);
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.btn--lg {
+  padding: 26px 60px;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+}
+.btn--blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+.btn--blue:hover {
+  background: var(--color-blue-hover);
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
 }
 .btn--lime {
   background: var(--color-lime);

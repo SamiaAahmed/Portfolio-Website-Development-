@@ -25,9 +25,9 @@ export default function AboutMe() {
             ideas, I build them in React and watch them come alive. Egyptian history and cultural heritage inspire
             my stories.
           </p>
-          <Button to="/about" variant="blue">
-            More about me →
-          </Button>
+        <Button to="/about" variant="lime">
+              More about me →
+         </Button>
         </div>
       </div>
     </section>

@@ -1,11 +1,11 @@
 .arrow-btn {
-  width: 54px;
-  height: 54px;
+  width: 68px;
+  height: 68px;
+  font-size: 1.8rem;
   border-radius: 50%;
   border: 2px solid var(--color-blue);
   background: transparent;
   color: var(--color-blue);
-  font-size: 1.4rem;
   cursor: pointer;
   transition: 0.25s;
 }

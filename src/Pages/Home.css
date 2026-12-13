@@ -129,8 +129,11 @@
 }
 
 .home_cta {
-  padding: 60px 7vw 100px;
+  position: relative;
+  z-index: 1;                          /* sits over the pinned hero */
+  background-color: var(--color-blue-hero);
   text-align: center;
+  padding: 60px 7vw calc(100px + clamp(28px, 5vw, 64px));
 }
 .home_cta h2 {
   margin: 0 0 40px;
