@@ -4,21 +4,22 @@
   overflow: hidden;
   padding: clamp(72px, 11vh, 130px) 7vw;
   color: var(--color-white);
-  background-color: var(--color-navy);
+  background-color: var(--color-indigo);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 80px 80px;
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(135deg, var(--color-indigo), var(--color-grape));
+  background-size: 80px 80px, 80px 80px, auto;
 }
 .about::before {
   content: "";
   position: absolute;
-  width: 60vw;
+  width: 55vw;
   aspect-ratio: 1;
-  right: -15vw;
-  top: -25vw;
+  left: -15vw;
+  bottom: -25vw;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(35, 71, 245, 0.55), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 61, 154, 0.4), transparent 65%);
   pointer-events: none;
 }
 .about_inner {
@@ -46,7 +47,7 @@
 .about_copy {
   margin: 0 0 36px;
   max-width: 52ch;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.9);
   font-size: clamp(1.05rem, 1.35vw, 1.3rem);
   line-height: 1.6;
 }

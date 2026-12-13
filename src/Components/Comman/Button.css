@@ -12,15 +12,7 @@
   padding: 26px 60px;
   font-size: clamp(1.2rem, 1.8vw, 1.6rem);
 }
-.btn--blue {
-  background: var(--color-blue);
-  color: var(--color-white);
-}
-.btn--blue:hover {
-  background: var(--color-blue-hover);
-  transform: translateY(-3px) rotate(-1deg);
-  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
-}
+
 .btn--lime {
   background: var(--color-lime);
   color: var(--color-ink);
@@ -30,6 +22,17 @@
   transform: translateY(-3px) rotate(-1deg);
   box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
 }
+
+.btn--blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+.btn--blue:hover {
+  background: var(--color-blue-hover);
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
 .btn:focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;

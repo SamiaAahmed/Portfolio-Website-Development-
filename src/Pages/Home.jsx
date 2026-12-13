@@ -109,7 +109,9 @@ export default function Home() {
         <h2>
           Let’s make something <span>worth remembering.</span>
         </h2>
-       <Button to="/contact" size="lg">Say hello →</Button>
+        <Button to="/contact" variant="blue" size="lg">
+          Say hello →
+        </Button>
       </section>
     </div>
   );

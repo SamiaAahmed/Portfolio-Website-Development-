@@ -29,11 +29,12 @@ function buildTokens(name, data) {
   return tokens;
 }
 
-// "Design / Code" card: a design canvas that flips to code that types itself.
-// Only the data changes: greeting (text in the frame), name (cursor label + variable name), data (the code).
+// "Design / Code" card: a Figma-style canvas that flips to code that types itself.
+// Only the data changes: greeting (text in the frame), name (cursor label + file name + variable name), data (the code).
 export default function DesignCodeCard({ greeting, name, data }) {
   const [mode, setMode] = useState('design');
   const [auto, setAuto] = useState(true); // flips by itself until the visitor clicks a button
+  const [tick, setTick] = useState(0); // lets the timer try again when the card is off screen
   const [typed, setTyped] = useState(0);
   const rootRef = useRef(null);
   const visible = useRef(false);
@@ -50,18 +51,26 @@ export default function DesignCodeCard({ greeting, name, data }) {
     return () => io.disconnect();
   }, []);
 
+  // flip automatically: short on Design, long on Code so the typing can finish
   useEffect(() => {
     if (!auto || reducedMotion()) return;
-    const t = setInterval(() => {
-      if (visible.current) setMode((m) => (m === 'design' ? 'code' : 'design'));
-    }, 5000);
-    return () => clearInterval(t);
-  }, [auto]);
+    const t = setTimeout(
+      () => {
+        if (visible.current) setMode((m) => (m === 'design' ? 'code' : 'design'));
+        else setTick((n) => n + 1); // off screen: wait another round
+      },
+      mode === 'design' ? 4000 : 9000
+    );
+    return () => clearTimeout(t);
+  }, [auto, mode, tick]);
 
   // type the code out each time the Code side opens
   useEffect(() => {
     if (mode !== 'code') return;
-    if (reducedMotion()) return setTyped(total);
+    if (reducedMotion()) {
+      setTyped(total);
+      return;
+    }
     setTyped(0);
     const t = setInterval(() => {
       setTyped((n) => {
@@ -71,7 +80,7 @@ export default function DesignCodeCard({ greeting, name, data }) {
         }
         return n + 1;
       });
-    }, 35);
+    }, 22);
     return () => clearInterval(t);
   }, [mode, total]);
 
@@ -105,26 +114,59 @@ export default function DesignCodeCard({ greeting, name, data }) {
       </div>
 
       <div className="dc-screen">
+        {/* ---------- Design side ---------- */}
         <div className="dc-panel dc-panel--design" aria-hidden={mode !== 'design'}>
-          <div className="dc-frame">
-            {greeting}
-            <u className="dc-handle dc-handle--tl" />
-            <u className="dc-handle dc-handle--tr" />
-            <u className="dc-handle dc-handle--bl" />
-            <u className="dc-handle dc-handle--br" />
+          <div className="fg-top">
+            <span className="fg-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="fg-file">Portfolio / {name}</span>
+            <span className="fg-avatar">{name.charAt(0)}</span>
           </div>
-          <span className="dc-shape dc-shape--dot" />
-          <span className="dc-shape dc-shape--square" />
-          <span className="dc-shape dc-shape--star">✱</span>
-          <div className="dc-cursor">
-            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" strokeWidth="1.5" />
-            </svg>
-            <span>{name}</span>
+
+          <div className="fg-canvas">
+            <div className="fg-frame">
+              <span className="fg-label">Hero</span>
+              <div className="fg-sel">
+                <div className="fg-hero">
+                  <span className="fg-hero_text">{greeting}</span>
+                  <span className="fg-hero_btn">Say hi →</span>
+                </div>
+                <u className="fg-handle fg-handle--tl" />
+                <u className="fg-handle fg-handle--tr" />
+                <u className="fg-handle fg-handle--bl" />
+                <u className="fg-handle fg-handle--br" />
+                <span className="fg-size">360 × 225</span>
+              </div>
+            </div>
+
+            <div className="fg-cursor">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 2l7 19 3-8 8-3z" fill="#ff3d9a" stroke="#fff" strokeWidth="1.5" />
+              </svg>
+              <span>{name}</span>
+            </div>
+
+            <div className="fg-toolbar" aria-hidden="true">
+              <b className="fg-tool fg-tool--on">➤</b>
+              <b className="fg-tool">#</b>
+              <b className="fg-tool">▢</b>
+              <b className="fg-tool">✎</b>
+              <b className="fg-tool">T</b>
+            </div>
           </div>
         </div>
 
+        {/* ---------- Code side ---------- */}
         <div className="dc-panel dc-panel--code" aria-hidden={mode !== 'code'}>
+          <div className="dc-codebar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <span>about.js</span>
+          </div>
           <pre className="dc-code">
             {code}
             <span className="dc-caret" />

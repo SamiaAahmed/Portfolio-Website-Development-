@@ -1,4 +1,3 @@
-
 html,
 body {
   margin: 0;
@@ -16,43 +15,44 @@ body {
   /* ---------- Blues ---------- */
   --color-blue: #2347f5;        /* main brand blue: buttons, active filter pill, the big 01 tab, links */
   --color-blue-hover: #1a37d6;  /* darker blue for hover/pressed state of blue buttons and pills */
-  --color-blue-hero: #2b3bcf;   /* hero section background (the blue crumpled-paper area) */
-  --color-navy: #0a0f55;        /* darkest blue: hero depth, menu overlay, dark sections */
+  --color-blue-hero: #2b3bcf;   /* section background (selected work, footer) */
+  --color-navy: #0a0f55;        /* darkest blue */
   --color-periwinkle: #6b6cff;  /* soft blue: the 02, 03, 04 tabs, small tags, light fills */
+  --color-indigo: #4a4cf0;      /* about section gradient start */
+  --color-grape: #7b3df5;       /* about section gradient end */
 
   /* ---------- Accents ---------- */
-  --color-lime: #b2ff00;        /* hero tag text, "View Project" button, marquee strip, nav underline */
+  --color-lime: #b2ff00;        /* tags, buttons, marquee strip, say hello section */
   --color-lime-hover: #9ae000;  /* darker lime for hover of lime buttons */
-  --color-pink: #ff3d9a;        /* about card tab, stickers, stripes */
+  --color-pink: #ff3d9a;        /* stickers, cursor, stripes */
   --color-violet: #d63dff;      /* stripes and small stickers (use sparingly) */
 
   /* ---------- Neutrals ---------- */
-  --color-bg: #e9e9e9;          /* page background below the hero (light grey) */
+  --color-bg: #e9e9e9;          /* page background (light grey) */
   --color-grid-line: #d2d2d2;   /* lines of the blueprint grid on the grey background */
   --color-ink: #0d0d12;         /* near-black: text on lime and grey, borders */
   --color-white: #ffffff;       /* text on blue sections, cards */
 
   /* ---------- Text ---------- */
-  --color-text: var(--color-ink); /* main text and all headings */
-  --color-text-soft: #55555f;     /* secondary text: descriptions, captions */
+  --color-text: var(--color-ink);
+  --color-text-soft: #55555f;
 
   /* ---------- Hero ---------- */
-  --color-hero-overlay: rgba(10, 15, 85, 0.7); /* navy layer over the hero image so text and glow stand out */
+  --color-hero-overlay: rgba(10, 15, 85, 0.7);
 
-
-
-    --header-height: 76px;
+  --header-height: 76px;
+  --footer-round: clamp(28px, 5vw, 64px); /* rounded top of the footer, shared with the say hello section */
 
   /* ---------- Fonts ---------- */
-  --font-display: 'Syne', 'DM Sans', system-ui, sans-serif; /* headings and big numbers */
-  --font-body: 'DM Sans', system-ui, sans-serif;            /* paragraphs, buttons, nav links */
+  --font-display: 'Syne', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
 
-    /* ---------- Hero grid pattern ---------- */
-  --hero-grid-bg: var(--color-bg);            /* grey behind the grid lines in the hero */
-  --hero-grid-line: var(--color-blue);        /* color of the grid lines */
-  --hero-grid-line-width: 2px;                /* thickness of the grid lines */
-  --hero-grid-cell-w: 120px;                  /* width of one grid cell */
-  --hero-grid-cell-h: 79px;                   /* height of one grid cell */
+  /* ---------- Hero grid pattern ---------- */
+  --hero-grid-bg: var(--color-bg);
+  --hero-grid-line: var(--color-blue);
+  --hero-grid-line-width: 2px;
+  --hero-grid-cell-w: 120px;
+  --hero-grid-cell-h: 79px;
 }
 
 /* ---------- Base page style ---------- */
@@ -71,16 +71,15 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
 }
 
-h1 { font-size: clamp(2.6rem, 8vw, 6.5rem); } /* hero headline, project name (NEBU) */
-h2 { font-size: clamp(2.2rem, 6vw, 4.4rem); } /* section titles (A designer who also codes) */
-h3 { font-size: clamp(1.8rem, 4vw, 3rem); }   /* featured project title (Graduation) */
-h4 { font-size: 1.35rem; }                    /* small card titles (ITERU) */
-h5 { font-size: 1.1rem; }                     /* minor titles */
-h6 { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; } /* small labels (ABOUT ME) */
+h1 { font-size: clamp(2.6rem, 8vw, 6.5rem); }
+h2 { font-size: clamp(2.2rem, 6vw, 4.4rem); }
+h3 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h4 { font-size: 1.35rem; }
+h5 { font-size: 1.1rem; }
+h6 { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* ---------- Menu ---------- */
 .menu-overlay {
   background: var(--color-navy);
   color: var(--color-white);
 }
-

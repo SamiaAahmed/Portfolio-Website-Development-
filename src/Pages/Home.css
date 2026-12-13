@@ -22,7 +22,7 @@
     linear-gradient(var(--hero-grid-line) var(--hero-grid-line-width), transparent var(--hero-grid-line-width)),
     linear-gradient(90deg, var(--hero-grid-line) var(--hero-grid-line-width), transparent var(--hero-grid-line-width));
   background-size: var(--hero-grid-cell-w) var(--hero-grid-cell-h);
-  background-position: 1px 66px; /* shifts the lines to match your reference */
+  background-position: 1px 66px;
 }
 
 /* soft spotlight that follows the mouse */
@@ -128,20 +128,30 @@
   font-weight: 700;
 }
 
+/* ---------- Say hello: lime, centred, even spacing ---------- */
 .home_cta {
   position: relative;
-  z-index: 1;                          /* sits over the pinned hero */
-  background-color: var(--color-blue-hero);
+  z-index: 1; /* sits over the pinned hero */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* extra bottom padding = the footer's rounded top tucks under this section */
+  padding: clamp(80px, 12vh, 140px) 7vw calc(clamp(80px, 12vh, 140px) + var(--footer-round));
+  background: var(--color-lime);
+  color: var(--color-ink);
   text-align: center;
-  padding: 60px 7vw calc(100px + clamp(28px, 5vw, 64px));
 }
 .home_cta h2 {
-  margin: 0 0 40px;
-  font-size: clamp(2.6rem, 8vw, 6.5rem);
-  color: var(--color-white);
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  line-height: 1.02;
+  text-wrap: balance;
+  color: var(--color-ink);
 }
 .home_cta h2 span {
-  color: var(--color-lime);
+  display: block; /* "worth remembering." gets its own line */
+  color: var(--color-blue);
 }
 
 @media (prefers-reduced-motion: reduce) {
