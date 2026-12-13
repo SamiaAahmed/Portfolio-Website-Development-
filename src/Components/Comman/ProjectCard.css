@@ -1,0 +1,33 @@
+.project-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(10, 15, 85, 0.45);
+}
+.project-card .cover {
+  position: absolute;
+  inset: 0;
+}
+.project-card-tab {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.05em 0.4em 0 0.8em;
+  border-radius: 28px 0 0 0;
+  background: var(--color-blue);
+  color: var(--color-white);
+  font: 800 clamp(1.8rem, 3.4vw, 3.2rem) / 1.1 var(--font-display);
+}
+
+/* smaller version */
+.project-card--small {
+  border-radius: 16px;
+  box-shadow: 0 18px 36px rgba(10, 15, 85, 0.4);
+}
+.project-card--small .project-card-tab {
+  border-radius: 20px 0 0 0;
+  background: var(--color-periwinkle, #6b6cff);
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+}

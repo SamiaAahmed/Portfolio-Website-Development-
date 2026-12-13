@@ -1,0 +1,24 @@
+.chip {
+  padding: 12px 26px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--color-white);
+  font: 700 1rem var(--font-body);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.chip:hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+.chip--on,
+.chip--on:hover {
+  border-color: var(--color-lime);
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+.chip:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}

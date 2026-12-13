@@ -1,0 +1,215 @@
+.dc {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* ---------- Design / Code switch ---------- */
+.dc-toggle {
+  position: relative;
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--color-surface, #fff);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.dc-toggle button {
+  position: relative;
+  z-index: 1;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--color-ink, #0d0d12);
+  font: 700 0.95rem var(--font-body);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.dc-toggle i {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 99px;
+  background: var(--color-blue);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s;
+}
+.dc[data-mode="code"] .dc-toggle i {
+  transform: translateX(100%);
+  background: #111;
+}
+.dc[data-mode="design"] .dc-toggle button:first-of-type,
+.dc[data-mode="code"] .dc-toggle button:last-of-type {
+  color: #fff;
+}
+.dc-toggle button:focus-visible {
+  outline: 3px solid var(--color-ink, #0d0d12);
+  outline-offset: 2px;
+}
+
+/* ---------- Screen with the two sides ---------- */
+.dc-screen {
+  position: relative;
+  container-type: inline-size; /* lets the inside scale with the card (cqw units) */
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(35, 71, 245, 0.25);
+}
+.dc-panel {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* design side: a canvas with a selected frame, shapes and a cursor */
+.dc-panel--design {
+  background-color: #f6f6fb;
+  background-image:
+    linear-gradient(rgba(35, 71, 245, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 71, 245, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.dc[data-mode="code"] .dc-panel--design {
+  opacity: 0;
+  transform: scale(0.94);
+}
+.dc-frame {
+  position: absolute;
+  left: 14%;
+  top: 22%;
+  width: 72%;
+  height: 48%;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-violet));
+  color: #fff;
+  font: 800 clamp(1.1rem, 6cqw, 2rem) var(--font-display);
+  outline: 2px solid var(--color-blue);
+  outline-offset: 6px;
+  animation: dcFloat 5s ease-in-out infinite;
+}
+.dc-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 2px solid var(--color-blue);
+}
+.dc-handle--tl { top: -11px; left: -11px; }
+.dc-handle--tr { top: -11px; right: -11px; }
+.dc-handle--bl { bottom: -11px; left: -11px; }
+.dc-handle--br { bottom: -11px; right: -11px; }
+
+.dc-shape {
+  position: absolute;
+  animation: dcFloat 4s ease-in-out infinite;
+}
+.dc-shape--dot {
+  right: 10%;
+  top: 8%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--color-lime);
+}
+.dc-shape--square {
+  left: 10%;
+  bottom: 10%;
+  width: 46px;
+  height: 46px;
+  background: var(--color-pink);
+  animation: dcSpin 9s linear infinite;
+}
+.dc-shape--star {
+  right: 16%;
+  bottom: 12%;
+  font-size: 3rem;
+  color: var(--color-violet);
+  animation: dcSpin 7s linear infinite;
+}
+.dc-cursor {
+  position: absolute;
+  left: 18%;
+  top: 28%;
+  z-index: 2;
+  animation: dcCursor 6s ease-in-out infinite;
+}
+.dc-cursor span {
+  display: block;
+  margin-left: 16px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: var(--color-pink);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* code side: dark editor with the code typing itself */
+.dc-panel--code {
+  padding: 28px;
+  background: #0e1020;
+  color: #cfe3ff;
+  font: 500 clamp(0.75rem, 3.2cqw, 1rem) / 1.7 ui-monospace, Menlo, Consolas, monospace;
+  opacity: 0;
+  transform: scale(1.06);
+}
+.dc[data-mode="code"] .dc-panel--code {
+  opacity: 1;
+  transform: none;
+}
+.dc-code {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.dc-keyword {
+  color: #ff8fd1;
+}
+.dc-string {
+  color: var(--color-lime);
+}
+.dc-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 1em;
+  margin-left: 0.08em;
+  background: var(--color-lime);
+  vertical-align: -0.1em;
+  animation: dcBlink 1s steps(1) infinite;
+}
+
+@keyframes dcFloat {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes dcSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dcCursor {
+  30% {
+    transform: translate(33cqw, 11.5cqw);
+  }
+  60% {
+    transform: translate(9.6cqw, 33cqw);
+  }
+}
+@keyframes dcBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-frame,
+  .dc-shape,
+  .dc-cursor,
+  .dc-caret {
+    animation: none;
+  }
+}

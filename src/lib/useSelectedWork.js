@@ -19,7 +19,7 @@ function toProject(row, i) {
     slug: row.slug ?? row.id,
     title: row.short_name || row.title,
     description: row.description ?? '',
-    category: row.category?.name ?? row.type ?? '', // falls back to "type" if the categories join is not available
+    category: row.category?.name ?? '',
     type: row.type ?? '',
     image: row.thumb?.url ?? null,
     a,

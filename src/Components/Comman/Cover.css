@@ -1,0 +1,39 @@
+.cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--color-white);
+  background:
+    radial-gradient(circle at 75% 25%, var(--b), transparent 60%),
+    linear-gradient(160deg, var(--a), #000 150%);
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  right: -15%;
+  bottom: -30%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+}
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover b {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.5em;
+  font: 800 clamp(1.4rem, 4vw, 3.2rem) var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}

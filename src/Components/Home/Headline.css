@@ -1,0 +1,30 @@
+/* ---------- Headline ---------- */
+.hero_title {
+  margin: 0;
+  font-size: clamp(2.4rem, min(7.5vw, 11vh), 7rem);
+}
+.hw {
+  display: inline-block;
+}
+.hw i {
+  display: inline-block;
+  font-style: normal;
+  animation: wordUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+.hw--hl i {
+  color: var(--color-blue);
+}
+.lt {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s;
+  transform: translateY(calc(var(--k, 0) * -16px)) scale(calc(1 + var(--k, 0) * 0.28)) rotate(calc(var(--k, 0) * -4deg));
+  color: color-mix(in srgb, var(--color-blue) calc(var(--k, 0) * 100%), currentColor);
+}
+
+@keyframes wordUp {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotate(6deg);
+  }
+}

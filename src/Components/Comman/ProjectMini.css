@@ -1,0 +1,37 @@
+.project-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.project-mini:hover {
+  transform: translateY(-6px);
+}
+.project-mini:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+.project-mini-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.project-mini-row b {
+  font: 800 1.5rem var(--font-display);
+}
+.project-mini-desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

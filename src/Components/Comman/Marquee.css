@@ -1,0 +1,44 @@
+.marquee {
+  overflow: hidden;
+  padding: 20px 0;
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-track span {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  padding-right: 42px;
+  font: 800 clamp(1.5rem, 1.8vw, 2.6rem) var(--font-display);
+}
+.marquee-track span::after {
+  content: "✱";
+  color: var(--color-pink);
+  animation: marqueeSpin 6s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marqueeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track span::after {
+    animation: none;
+  }
+}

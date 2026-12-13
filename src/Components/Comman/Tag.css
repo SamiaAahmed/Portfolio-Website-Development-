@@ -1,0 +1,14 @@
+.tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border: 2px solid var(--color-lime);
+  border-radius: 99px;
+  color: var(--color-lime);
+  font: 700 0.85rem var(--font-body);
+}
+.tag--small {
+  padding: 2px 10px;
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--color-white);
+  font-size: 0.75rem;
+}
