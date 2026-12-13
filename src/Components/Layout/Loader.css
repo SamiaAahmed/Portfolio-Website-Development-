@@ -55,9 +55,9 @@
   display: flex;
   justify-content: space-between;
   margin: 0;
-  padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) 0;
-  font: 800 min(20vw, 36rem) / 0.86 var(--font-display);
-  letter-spacing: -0.02em;
+  padding: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 56px) 0;
+  font: 800 min(17vw, 30rem) / 1 var(--font-display);
+  letter-spacing: 0;
   color: var(--color-white);
   transition: color 0.8s;
 }
@@ -68,11 +68,14 @@
 .ld_ch {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding: 0.14em 0.06em 0.1em;
+  margin: -0.14em -0.06em -0.1em;
+  line-height: 1;
 }
 .ld_ch i {
   display: inline-block;
   font-style: normal;
+  line-height: 1;
   animation: ldUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   animation-delay: calc(var(--i) * 0.09s + 0.2s);
 }
@@ -87,7 +90,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 0 clamp(16px, 3vw, 40px) 12px;
+  padding: 0 clamp(24px, 4vw, 56px) 12px;
   transform: translateY(-100%);
   font: 800 clamp(0.9rem, 1.6vw, 1.4rem) var(--font-display);
   letter-spacing: 0.04em;
@@ -127,7 +130,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: clamp(16px, 3vw, 40px);
+  padding: clamp(24px, 4vw, 56px);
   font: 700 clamp(0.85rem, 1.2vw, 1.1rem) var(--font-body);
   transition: opacity 0.3s;
 }

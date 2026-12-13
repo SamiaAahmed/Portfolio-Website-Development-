@@ -2,7 +2,6 @@ import Button from '../Comman/Button';
 import DesignCodeCard from '../Comman/DesignCodeCard';
 import './AboutMe.css';
 
-// What the card shows in code form. Change the values and the code on the card changes too.
 const ABOUT_CODE = {
   role: 'UX/UI designer',
   builds: ['React', 'Supabase'],
@@ -10,7 +9,6 @@ const ABOUT_CODE = {
   ready: true,
 };
 
-// "About me" section: the Design / Code card and the intro text.
 export default function AboutMe() {
   return (
     <section className="about">
@@ -25,7 +23,7 @@ export default function AboutMe() {
             ideas, I build them in React and watch them come alive. Egyptian history and cultural heritage inspire
             my stories.
           </p>
-          <Button to="/about" variant="lime">
+          <Button to="/about" variant="blue">
             More about me →
           </Button>
         </div>

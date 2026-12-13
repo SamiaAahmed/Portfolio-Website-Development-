@@ -1,29 +1,18 @@
 .about {
   position: relative;
-  z-index: 1; /* sits over the pinned hero */
+  z-index: 1;
   overflow: hidden;
   padding: clamp(72px, 11vh, 130px) 7vw;
-  color: var(--color-white);
-  background-color: var(--color-indigo);
+  color: var(--color-ink);
+  background-color: var(--hero-grid-bg);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(135deg, var(--color-indigo), var(--color-grape));
-  background-size: 80px 80px, 80px 80px, auto;
-}
-.about::before {
-  content: "";
-  position: absolute;
-  width: 55vw;
-  aspect-ratio: 1;
-  left: -15vw;
-  bottom: -25vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 61, 154, 0.4), transparent 65%);
-  pointer-events: none;
+    linear-gradient(var(--hero-grid-line) var(--hero-grid-line-width), transparent var(--hero-grid-line-width)),
+    linear-gradient(90deg, var(--hero-grid-line) var(--hero-grid-line-width), transparent var(--hero-grid-line-width));
+  background-size: var(--hero-grid-cell-w) var(--hero-grid-cell-h);
+  background-position: 1px 0;
 }
 .about_inner {
-  position: relative; /* above the glow */
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   gap: clamp(32px, 6vw, 96px);
@@ -31,10 +20,13 @@
   max-width: 1300px;
   margin-inline: auto;
 }
+.about .dc-toggle {
+  box-shadow: 0 0 0 2px var(--color-blue);
+}
 
 .about_label {
   margin: 0 0 16px;
-  color: var(--color-lime);
+  color: var(--color-blue);
   font: 700 1rem var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -42,12 +34,12 @@
 .about_title {
   margin: 0 0 20px;
   font-size: clamp(2.4rem, 5.5vw, 4.6rem);
-  color: var(--color-white);
+  color: var(--color-ink);
 }
 .about_copy {
   margin: 0 0 36px;
   max-width: 52ch;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-ink);
   font-size: clamp(1.05rem, 1.35vw, 1.3rem);
   line-height: 1.6;
 }

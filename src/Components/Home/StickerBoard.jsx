@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import star from '../../Assets/Images/stickers/star.png';
 import think from '../../Assets/Images/stickers/think.png';
 import code from '../../Assets/Images/stickers/code.png';
@@ -10,8 +10,6 @@ import braces from '../../Assets/Images/stickers/braces.png';
 import cursor from '../../Assets/Images/stickers/cursor.png';
 import './StickerBoard.css';
 
-/* Each sticker: where it starts (left/top in %), width in px, how far it drifts with the mouse
-   (depth), and its idle motion (spin | float | wobble | pulse) with duration and delay. */
 const STICKERS = [
   { id: 'star', src: star, left: 88, top: 12, w: 84, depth: 26, anim: 'spin', dur: 16, delay: 0 },
   { id: 'hi', text: 'Hi!', left: 77, top: 11.5, depth: 40, anim: 'wobble', dur: 3.2, delay: -1 },
@@ -26,17 +24,25 @@ const STICKERS = [
   { id: 'window', src: windowSticker, left: 66, top: 76, w: 140, depth: 14, anim: 'wobble', dur: 6.5, delay: -4 },
 ];
 
-const START_IN_TRAY = ['good', 'badge', 'braces', 'window']; // the rest start out on the hero
+const START_IN_TRAY = ['good', 'badge', 'braces', 'window'];
+const COMPACT = '(max-width: 1399px), (max-height: 700px)';
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
-/* ---------- One sticker on the hero ---------- */
+const allInTray = () => Object.fromEntries(STICKERS.map((s) => [s.id, { place: 'tray' }]));
+
+const initialItems = () => {
+  if (window.matchMedia(COMPACT).matches) return allInTray();
+  return Object.fromEntries(
+    STICKERS.map((s) => [s.id, START_IN_TRAY.includes(s.id) ? { place: 'tray' } : { place: 'hero', left: s.left, top: s.top }])
+  );
+};
+
 function Sticker({ s, pos, dragging, onGrab, setEl }) {
   return (
     <div
       ref={setEl}
       className={`hero_sticker st-${s.id}${dragging ? ' drag' : ''}`}
       style={{
-        // never let a sticker start under the tray, whatever the screen width
         left: `min(${pos.left}%, calc(100% - (var(--w, 0) * var(--sk, 1) * 1px) - 130px))`,
         top: `${pos.top}%`,
         '--w': s.w,
@@ -56,18 +62,21 @@ function Sticker({ s, pos, dragging, onGrab, setEl }) {
   );
 }
 
-/* ---------- Stickers on the hero + the tray on the right ----------
-   Drag a sticker out of the tray onto the hero, or drag one onto the tray to put it back. */
 function StickerBoard() {
-  const [items, setItems] = useState(() =>
-    Object.fromEntries(
-      STICKERS.map((s) => [s.id, START_IN_TRAY.includes(s.id) ? { place: 'tray' } : { place: 'hero', left: s.left, top: s.top }])
-    )
-  );
+  const [items, setItems] = useState(initialItems);
   const [dragId, setDragId] = useState(null);
-  const [hot, setHot] = useState(false); // true while a sticker is held over the tray
+  const [hot, setHot] = useState(false);
   const els = useRef({});
   const trayRef = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia(COMPACT);
+    const onChange = (e) => {
+      if (e.matches) setItems(allInTray());
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const overTray = (x, y) => {
     const t = trayRef.current.getBoundingClientRect();
@@ -79,12 +88,11 @@ function StickerBoard() {
     const hero = e.currentTarget.closest('.hero');
     const box = hero.getBoundingClientRect();
     const r = e.currentTarget.getBoundingClientRect();
-    const fx = (e.clientX - r.left) / r.width; // where on the sticker you grabbed it
+    const fx = (e.clientX - r.left) / r.width;
     const fy = (e.clientY - r.top) / r.height;
     hero.setPointerCapture(e.pointerId);
     setDragId(id);
 
-    // picked from the tray: put it on the hero exactly where it was
     if (items[id].place === 'tray') {
       setItems((p) => ({
         ...p,
@@ -143,7 +151,11 @@ function StickerBoard() {
         </p>
         <div className="tray_list">
           {inTray.map((s) => (
-            <div key={s.id} className="tray_item" onPointerDown={(e) => grab(e, s.id)}>
+            <div
+              key={s.id}
+              className={`tray_item${s.src ? '' : ' tray_item--tag'} st-${s.id}`}
+              onPointerDown={(e) => grab(e, s.id)}
+            >
               {s.src ? <img src={s.src} alt="" draggable="false" /> : <span className="hero_tag">{s.text}</span>}
             </div>
           ))}

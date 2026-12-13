@@ -1,0 +1,22 @@
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(72px, 11vh, 130px) 7vw calc(clamp(72px, 11vh, 130px) + var(--footer-round));
+  background: var(--color-lime);
+  color: var(--color-ink);
+  text-align: center;
+}
+.cta h2 {
+  margin: 0 0 clamp(24px, 3.4vw, 40px);
+  max-width: 14em;
+  font-size: clamp(2.1rem, 5vw, 4.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.cta h2 span {
+  display: block;
+  color: var(--color-blue);
+}

@@ -2,7 +2,8 @@
   --round: var(--footer-round);
   position: relative;
   z-index: 2;
-  margin-top: calc(var(--round) * -1); /* tucks under the say hello section so the rounded corners show lime, not grey */
+  container-type: inline-size;
+  margin-top: calc(var(--round) * -1);
   overflow: hidden;
   padding: clamp(56px, 9vh, 110px) 7vw 28px;
   border-radius: var(--round) var(--round) 0 0;
@@ -66,13 +67,13 @@
   outline-offset: 4px;
 }
 
-/* giant outlined wordmark: fills lime on hover */
 .footer_word {
   margin: clamp(40px, 8vh, 90px) 0 0;
-  font: 800 clamp(5rem, 26vw, 24rem) / 0.85 var(--font-display);
-  letter-spacing: -0.04em;
+  font: 800 min(20cqw, 24rem) / 0.9 var(--font-display);
+  letter-spacing: -0.03em;
   text-align: center;
   text-transform: uppercase;
+  white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 2px rgba(255, 255, 255, 0.4);
   transition: color 0.4s, -webkit-text-stroke-color 0.4s;
@@ -111,4 +112,21 @@
 }
 .footer_top:hover {
   transform: translateY(-4px) rotate(-8deg);
+}
+
+@media (max-width: 1099px), (hover: none) {
+  .footer_word,
+  .footer_word:hover {
+    color: var(--color-lime);
+    -webkit-text-stroke-color: var(--color-lime);
+  }
+}
+
+@media (max-width: 560px) {
+  .footer_main {
+    flex-direction: column;
+  }
+  .footer_bottom {
+    font-size: 0.85rem;
+  }
 }

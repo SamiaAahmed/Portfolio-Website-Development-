@@ -1,4 +1,6 @@
 import Button from '../Components/Comman/Button';
+import PageShell from '../Components/Comman/PageShell';
+import CtaBand from '../Components/Comman/CtaBand';
 import useSiteSettings from '../lib/useSiteSettings';
 import usePageTitle from '../lib/usePageTitle';
 import './About.css';
@@ -13,24 +15,21 @@ export default function About() {
   const { cv_url } = useSiteSettings();
 
   return (
-    <main className="ap">
-      <section className="ap_hero">
-        <p className="ap_hi">Hi there</p>
-        <h1 className="ap_title">
-          I’m Samia, a designer who also <span className="ap_code">codes.</span>
-        </h1>
-        <p className="ap_intro">
-          I’m a final-year UX/UI design student who loves the space where design meets code. I don’t just sketch ideas
-          in Figma, I build them in React and watch them come alive.
-        </p>
-        <div className="ap_actions">
+    <PageShell
+      label="About"
+      title="A designer who also *codes.*"
+      intro="I’m a final-year UX/UI design student who loves the space where design meets code. I don’t just sketch ideas in Figma, I build them in React and watch them come alive."
+      actions={
+        <>
           {cv_url && <Button href={cv_url}>Download CV</Button>}
-          <Button to="/projects">View my work</Button>
-        </div>
-      </section>
-
-      <div className="ap_body">
-        <section className="ap_story">
+          <Button to="/projects" variant="blue">
+            View my work
+          </Button>
+        </>
+      }
+    >
+      <section className="ap_panel shell_blue">
+        <div className="ap_story">
           <div className="ap_kit">
             <h2 className="ap_kit_title">My toolkit</h2>
             {TOOLKIT.map((t) => (
@@ -59,23 +58,10 @@ export default function About() {
               them in my work.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="ap_cta">
-          <h2>Let’s work together</h2>
-          <p>Got a project or something in mind?</p>
-          <div className="ap_actions">
-            {cv_url && (
-              <Button href={cv_url} variant="blue">
-                Download CV
-              </Button>
-            )}
-            <Button to="/projects" variant="blue">
-              View my work
-            </Button>
-          </div>
-        </section>
-      </div>
-    </main>
+      <CtaBand />
+    </PageShell>
   );
 }

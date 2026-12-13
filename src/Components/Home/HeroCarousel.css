@@ -1,4 +1,3 @@
-/* ---------- Project carousel ---------- */
 .hero_stage {
   position: relative;
   flex: 1;
@@ -8,53 +7,57 @@
   margin-inline: auto;
   perspective: 1200px;
   touch-action: pan-y;
+  container-type: size;
 }
 .hero_card {
   position: absolute;
   left: 50%;
-  top: 0;
-  bottom: 0;
+  top: 50%;
   width: min(64%, 640px);
+  width: min(64cqw, 640px, 160cqh);
+  aspect-ratio: 16 / 10;
   padding: 0;
   border: 0;
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   opacity: 0;
-  transform: translateX(-50%) scale(0.6);
+  transform: translate(-50%, -50%) scale(0.6);
   transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
   box-shadow: 0 30px 60px rgba(10, 15, 85, 0.35);
+}
+.hero_card .cover {
+  position: absolute;
+  inset: 0;
 }
 .hero_card[data-o="0"] {
   opacity: 1;
   z-index: 3;
-  transform: translateX(-50%) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg));
+  transform: translate(-50%, -50%) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg));
 }
 .hero_card[data-o="-1"] {
   opacity: 0.85;
   z-index: 2;
-  transform: translateX(-112%) scale(0.82) rotate(-5deg);
+  transform: translate(-112%, -50%) scale(0.82) rotate(-5deg);
 }
 .hero_card[data-o="1"] {
   opacity: 0.85;
   z-index: 2;
-  transform: translateX(12%) scale(0.82) rotate(5deg);
+  transform: translate(12%, -50%) scale(0.82) rotate(5deg);
 }
 
-/* medium screens: leave room on both sides for the stickers and tray, tuck the side cards in */
 @media (max-width: 1399px) {
   .hero_stage {
     width: calc(100% - 150px);
   }
   .hero_card[data-o="-1"] {
-    transform: translateX(-95%) scale(0.8) rotate(-5deg);
+    transform: translate(-95%, -50%) scale(0.8) rotate(-5deg);
   }
   .hero_card[data-o="1"] {
-    transform: translateX(-5%) scale(0.8) rotate(5deg);
+    transform: translate(-5%, -50%) scale(0.8) rotate(5deg);
   }
 }
 
-/* tablets and phones: no stickers, so the carousel takes the full width */
 @media (max-width: 1100px) {
   .hero_stage {
     width: 100%;
@@ -62,7 +65,16 @@
 }
 @media (max-width: 820px) {
   .hero_card {
-    width: 74%;
+    width: min(74%, 640px);
+    width: min(74cqw, 640px, 160cqh);
+  }
+}
+
+@media (max-width: 1100px), (max-height: 700px) {
+  .hero_stage {
+    flex: none;
+    min-height: 0;
+    height: clamp(230px, 38vw, 440px);
   }
 }
 

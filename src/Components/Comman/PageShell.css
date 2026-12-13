@@ -1,0 +1,74 @@
+.shell {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - var(--header-height, 76px));
+  background-color: var(--hero-grid-bg);
+  background-image:
+    linear-gradient(var(--hero-grid-line) var(--hero-grid-line-width), transparent var(--hero-grid-line-width)),
+    linear-gradient(90deg, var(--hero-grid-line) var(--hero-grid-line-width), transparent var(--hero-grid-line-width));
+  background-size: var(--hero-grid-cell-w) var(--hero-grid-cell-h);
+  background-position: 1px 0;
+}
+.shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), rgba(35, 71, 245, 0.16), transparent 62%);
+}
+.shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.shell_top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 2.2vh, 24px);
+  padding: clamp(28px, 6vh, 72px) 7vw clamp(32px, 6vh, 64px);
+}
+.shell--tuck .shell_top {
+  padding-bottom: calc(clamp(32px, 6vh, 64px) + var(--footer-round));
+}
+.shell_eyebrow {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.shell_role {
+  display: inline-block;
+  padding: 3px 18px;
+  border-radius: 99px;
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+.shell_top .hero_title {
+  max-width: 14em;
+  font-size: clamp(2.1rem, 5vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.shell_intro {
+  max-width: 54ch;
+  color: var(--color-ink);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.shell_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.shell_blue {
+  background-color: var(--color-blue-hero);
+  color: var(--color-white);
+  box-shadow: 0 -30px 60px rgba(10, 15, 85, 0.45);
+  border-radius: clamp(28px, 5vw, 64px) clamp(28px, 5vw, 64px) 0 0;
+}
