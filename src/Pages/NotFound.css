@@ -1,0 +1,57 @@
+.nf {
+  display: flex;
+  min-height: calc(100vh - var(--header-height, 76px));
+  padding: clamp(24px, 5vw, 60px) 4vw calc(clamp(24px, 5vw, 60px) + var(--footer-round));
+  background-color: var(--color-blue-hero);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, var(--color-blue-hero), var(--color-navy));
+  background-size: 100px 100px, 100px 100px, auto;
+}
+.nf_card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(40px, 8vw, 96px) 6vw;
+  border: 10px solid var(--color-lime);
+  border-radius: clamp(32px, 5vw, 64px);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 97px 97px;
+  text-align: center;
+}
+.nf_kicker {
+  margin: 0;
+  font: 700 clamp(0.9rem, 1.3vw, 1.15rem) var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nf_code {
+  font: 800 clamp(7rem, 26vw, 22rem) / 0.85 var(--font-display);
+  color: var(--color-lime);
+  -webkit-text-stroke: clamp(3px, 0.6vw, 6px) var(--color-blue);
+}
+.nf_title {
+  margin: 0;
+  font-size: clamp(1.9rem, 5vw, 4rem);
+  color: var(--color-blue);
+}
+.nf_text {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+}
+.nf_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}

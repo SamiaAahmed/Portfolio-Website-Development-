@@ -1,0 +1,192 @@
+.ct {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  min-height: calc(100vh - var(--header-height, 76px));
+  padding: clamp(48px, 9vh, 100px) 7vw calc(clamp(72px, 11vh, 130px) + var(--footer-round));
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+.ct_title {
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  font-size: clamp(3rem, 8.4vw, 7.2rem);
+  line-height: 0.98;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.ct_intro {
+  margin: 0 0 clamp(24px, 4vw, 44px);
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+}
+.ct_links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 3px solid var(--color-ink);
+}
+.ct_link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 3px solid var(--color-ink);
+  color: var(--color-ink);
+  font: 700 1.1rem var(--font-body);
+  text-decoration: none;
+  transition: padding 0.3s, color 0.25s;
+}
+.ct_link b {
+  max-width: 62%;
+  text-align: right;
+  font: 800 clamp(0.95rem, 1.5vw, 1.3rem) var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ct_link:hover {
+  padding-inline: 12px;
+  color: var(--color-blue);
+}
+.ct_link:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.ct_card {
+  position: relative;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 36px;
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+.ct_hi {
+  position: absolute;
+  top: -22px;
+  right: 24px;
+  padding: 8px 20px;
+  border-radius: 20px 20px 20px 4px;
+  background: var(--color-pink);
+  color: var(--color-white);
+  font: 800 1.2rem var(--font-display);
+  rotate: 8deg;
+}
+.ct_card_title {
+  margin: 0 0 24px;
+  max-width: 9ch;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  color: var(--color-white);
+}
+.ct_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ct_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ct_label {
+  padding: 0;
+  font: 700 0.95rem var(--font-body);
+}
+.ct_input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: 500 1rem var(--font-body);
+}
+.ct_input::placeholder {
+  color: #80808c;
+}
+textarea.ct_input {
+  min-height: 140px;
+  resize: vertical;
+}
+.ct_input:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 2px;
+}
+.ct_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ct_chip {
+  padding: 10px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--color-white);
+  font: 700 0.95rem var(--font-body);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.ct_chip:hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+.ct_chip--on,
+.ct_chip--on:hover {
+  border-color: var(--color-lime);
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+.ct_chip:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+.ct_submit {
+  padding: 18px 28px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--color-lime);
+  color: var(--color-ink);
+  font: 700 1.1rem var(--font-body);
+  cursor: pointer;
+  transition: transform 0.25s, background 0.25s;
+}
+.ct_submit:hover:not(:disabled) {
+  background: var(--color-lime-hover);
+  transform: translateY(-3px) rotate(-1deg);
+}
+.ct_submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.ct_submit:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+.ct_note {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  font-weight: 700;
+}
+.ct_note--error {
+  background: var(--color-pink);
+}
+
+@media (max-width: 900px) {
+  .ct {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct_link,
+  .ct_submit {
+    transition: none;
+  }
+}

@@ -1,0 +1,174 @@
+.ld {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-blue-hero);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, var(--color-blue-hero), var(--color-navy));
+  background-size: 100px 100px, 100px 100px, auto;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.ld--leave {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.ld_bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-lime);
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1), background-color 0.8s;
+}
+.ld_bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 97px 97px;
+  transition: opacity 0.8s;
+}
+.ld--band .ld_bg {
+  clip-path: inset(calc(50% - 7vh) 0 calc(50% - 7vh) 0);
+}
+.ld--open .ld_bg,
+.ld--leave .ld_bg {
+  clip-path: inset(0 0 0 0);
+  background-color: var(--color-bg);
+}
+.ld--open .ld_bg::before,
+.ld--leave .ld_bg::before {
+  opacity: 1;
+}
+
+.ld_word {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) 0;
+  font: 800 min(20vw, 36rem) / 0.86 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+  transition: color 0.8s;
+}
+.ld--open .ld_word,
+.ld--leave .ld_word {
+  color: var(--color-blue);
+}
+.ld_ch {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.ld_ch i {
+  display: inline-block;
+  font-style: normal;
+  animation: ldUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 0.09s + 0.2s);
+}
+
+.ld_mid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 clamp(16px, 3vw, 40px) 12px;
+  transform: translateY(-100%);
+  font: 800 clamp(0.9rem, 1.6vw, 1.4rem) var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+}
+.ld_count {
+  color: var(--color-lime);
+}
+
+.ld_line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 3;
+  height: 0;
+  border-top: 2px dotted rgba(255, 255, 255, 0.6);
+  transition: opacity 0.3s;
+}
+.ld_line i {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  height: 2px;
+  width: calc(var(--p) * 1%);
+  background: var(--color-lime);
+}
+
+.ld_foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 40px);
+  font: 700 clamp(0.85rem, 1.2vw, 1.1rem) var(--font-body);
+  transition: opacity 0.3s;
+}
+.ld_dots {
+  display: flex;
+  gap: 8px;
+}
+.ld_dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background 0.3s, transform 0.3s;
+}
+.ld_dots i.on {
+  background: var(--color-lime);
+  transform: scale(1.3);
+}
+
+.ld--band .ld_mid,
+.ld--band .ld_line,
+.ld--band .ld_foot,
+.ld--open .ld_mid,
+.ld--open .ld_line,
+.ld--open .ld_foot,
+.ld--leave .ld_mid,
+.ld--leave .ld_line,
+.ld--leave .ld_foot {
+  opacity: 0;
+}
+
+@keyframes ldUp {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld,
+  .ld * {
+    transition-duration: 0.01s !important;
+    animation: none !important;
+  }
+}
